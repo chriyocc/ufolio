@@ -256,171 +256,99 @@ function setupWhoIAmAnimation() {
 // ============================================
 function setupSkillsAnimation() {
   const skillsSection = document.querySelector(".skills");
-  if (!skillsSection) return;
+  if (!skillsSection || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  // Create timeline element
-  const timelineHTML = `
-    <div class="skills-timeline">
-      <div class="timeline-line-wrapper">
-        <div class="timeline-line">
-          <div class="skills-timeline-progress"></div>
-        </div>
-        <div class="timeline-dots">
-          <div class="marker-dot" data-stage="design"></div>
-          <div class="marker-dot" data-stage="coding"></div>
-          <div class="marker-dot" data-stage="engineering"></div>
-        </div>
+  const viewport = skillsSection.querySelector(".skills-viewport");
+  const content = skillsSection.querySelector(".skills-content");
+  const header = skillsSection.querySelector(".skills-header");
+  const categories = [...content.querySelectorAll(".skill-category")];
+
+  // Derive the timeline order from the headings in the document.
+  header.insertAdjacentHTML("afterbegin", `
+    <div class="skills-timeline" aria-hidden="true">
+      <div class="timeline-line">
+        <div class="skills-timeline-progress"></div>
+        <div class="timeline-dots"></div>
       </div>
-      <div class="timeline-labels">
-        <div class="marker-label">DESIGN</div>
-        <div class="marker-label">CODING</div>
-        <div class="marker-label">ENGINEERING</div>
-      </div>
+      <div class="timeline-labels"></div>
     </div>
-  `;
+  `);
 
-  // Insert timeline before skills content
-  const skillsContent = skillsSection.querySelector(".skills-content");
-  skillsContent.insertAdjacentHTML('afterbegin', timelineHTML);
+  const dotContainer = header.querySelector(".timeline-dots");
+  const labelContainer = header.querySelector(".timeline-labels");
+  const acts = categories.map(category => {
+    const solidTitle = category.querySelector(".category-title.solid");
+    const gradientTitle = category.querySelector(".category-title.gradient");
+    const details = category.querySelector(".skill-details");
+    const dot = document.createElement("span");
+    const label = document.createElement("span");
+    dot.className = "marker-dot";
+    label.className = "marker-label";
+    label.textContent = solidTitle.textContent;
+    dotContainer.append(dot);
+    labelContainer.append(label);
 
-  const skillCategories = document.querySelectorAll(".skill-category");
-  const timelineProgress = document.querySelector(".skills-timeline-progress");
-  const markerDots = document.querySelectorAll(".marker-dot");
-  const markerLabels = document.querySelectorAll(".marker-label");
+    const reveal = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } })
+      .fromTo(solidTitle, { opacity: 0, scale: 0.92, filter: "blur(6px)" }, {
+        opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35,
+      })
+      .to(solidTitle, { opacity: 0, duration: 0.45 }, 0.55)
+      .to(gradientTitle, { opacity: 1, duration: 0.45 }, 0.55)
+      .fromTo(details, { opacity: 0, scale: 0.98, filter: "blur(4px)" }, {
+        opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35,
+      }, 0.2);
 
-  const mainSkillsTl = gsap.timeline({
+    return { category, dot, label, reveal };
+  });
+
+  skillsSection.classList.add("is-pinned");
+
+  const moveContent = gsap.quickSetter(content, "y", "px");
+  const fillProgress = gsap.quickSetter(header.querySelector(".skills-timeline-progress"), "scaleX");
+  const playhead = { progress: 0 };
+  let travel = 0;
+
+  function render() {
+    const offset = playhead.progress * travel;
+    moveContent(-offset);
+    fillProgress(playhead.progress);
+
+    acts.forEach(({ dot, label, reveal, revealStart, revealEnd }, index) => {
+      // Keep the first act readable on entry. Later acts resolve as they scroll into view.
+      const revealProgress = index === 0
+        ? 0.55 + offset / 220
+        : (offset - revealStart) / (revealEnd - revealStart);
+      const active = revealProgress >= 0.55;
+      dot.classList.toggle("active", active);
+      label.classList.toggle("active", active);
+      reveal.progress(gsap.utils.clamp(0, 1, revealProgress));
+    });
+  }
+
+  function measure() {
+    const visibleHeight = viewport.clientHeight;
+    travel = Math.max(0, content.offsetHeight - visibleHeight);
+    acts.forEach(act => {
+      const top = act.category.offsetTop;
+      act.revealEnd = Math.min(travel, top - visibleHeight * 0.2);
+      act.revealStart = Math.min(act.revealEnd - 1, top - visibleHeight * 0.85);
+    });
+    render();
+  }
+
+  measure();
+  gsap.to(playhead, {
+    progress: 1,
+    ease: "none",
+    onUpdate: render,
     scrollTrigger: {
       trigger: skillsSection,
       start: "top top",
-      end: "+=600%",
+      end: () => `+=${Math.max(window.innerHeight * 6, content.offsetHeight - viewport.clientHeight)}`,
       scrub: 1,
       pin: true,
       pinSpacing: true,
-      onUpdate: (self) => {
-        // Update timeline progress
-        const progress = self.progress * 100;
-        gsap.to(timelineProgress, {
-          width: `${progress}%`,
-          duration: 0.1,
-          ease: "none"
-        });
-
-        // Activate markers based on progress
-        const activeIndex = Math.floor(self.progress * 3);
-        markerDots.forEach((dot, i) => {
-          if (i <= activeIndex) {
-            dot.classList.add('active');
-          } else {
-            dot.classList.remove('active');
-          }
-        });
-        
-        markerLabels.forEach((label, i) => {
-          if (i <= activeIndex) {
-            label.classList.add('active');
-          } else {
-            label.classList.remove('active');
-          }
-        });
-      }
+      onRefresh: measure,
     },
-    defaults: { ease: "power3.inOut" },
-  });
-
-  skillCategories.forEach((category, index) => {
-    const solidTitle = category.querySelector(".category-title.solid");
-    const gradientTitle = category.querySelector(".category-title.gradient");
-    const skillIcons = category.querySelectorAll(".skill-item");
-
-    // Fade in and scale up the solid title
-    mainSkillsTl.fromTo(
-      solidTitle,
-      { opacity: 0, y: 40, scale: 0.9, filter: "blur(4px)" },
-      {
-        opacity: 1,
-        y: 0,
-        scale: 1.1,
-        filter: "blur(0px)",
-        duration: 1,
-      }
-    );
-
-    // Hold
-    mainSkillsTl.to({}, { duration: 1 });
-
-    // Gradient title reveal
-    mainSkillsTl.fromTo(
-      gradientTitle,
-      { opacity: 0, y: 20, scale: 1.05, filter: "blur(6px)" },
-      {
-        opacity: 0.3,
-        y: 0,
-        scale: 1,
-        filter: "blur(0px)",
-        duration: 1,
-      },
-      "-=0.2"
-    );
-
-    mainSkillsTl.to(solidTitle, { opacity: 0, scale: 1, filter: "blur(4px)", duration: 1 }, "<");
-
-    // Stagger in skill icons
-    mainSkillsTl.fromTo(
-      skillIcons,
-      { opacity: 0, scale: 0.85, y: 0, z: -50 },
-      {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        z: 0,
-        duration: 0.6,
-        stagger: { each: 0.12, from: "center" },
-        ease: "back.out(1.7)",
-      },
-      "-=0.6"
-    );
-
-    // Hold for viewing
-    mainSkillsTl.to({}, { duration: 0.5 });
-
-    // Float effect
-    mainSkillsTl.to(
-      skillIcons,
-      {
-        y: "+=10",
-        repeat: 1,
-        yoyo: true,
-        duration: 1,
-        ease: "sine.inOut",
-      },
-      "-=1.5"
-    );
-
-    // Fade out
-    mainSkillsTl.to(
-      skillIcons,
-      {
-        opacity: 0,
-        scale: 0.9,
-        y: -30,
-        filter: "blur(4px)",
-        duration: 0.6,
-        stagger: { each: 0.08, from: "edges" },
-        ease: "power2.inOut",
-      },
-      "+=1"
-    );
-
-    mainSkillsTl.to(
-      [solidTitle, gradientTitle],
-      {
-        opacity: 0,
-        y: -40,
-        scale: 0.95,
-        filter: "blur(6px)",
-        duration: 0.8,
-      },
-      "-=0.5"
-    );
   });
 }
