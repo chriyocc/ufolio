@@ -72,123 +72,380 @@
       </div>
   </section>
 
-  <section class="skills">
-      <div class="skills-content">
-          <h2 class="skills-title">MY SKILLS</h2>
+  <section class="skills" aria-labelledby="skills-title">
+      <header class="skills-header">
+          <h2 class="skills-title" id="skills-title">MY SKILLS</h2>
           <div class="skills-divider"></div>
-          
-          <!-- Design Category -->
-          <div class="skill-category">
-              <div class="category-title-wrap">
-                  <div class="category-title solid">DESIGN</div>
-                  <div class="category-title gradient">DESIGN</div>
-              </div>
-              <div class="skills-icons">
-                  <div class="skill-item">
-                    <div class="skill-icon figma">
-                        <img src="/images/app-logo/logo-figma.svg" alt="Figma" />
-                    </div>
+      </header>
+      <div class="skills-viewport">
+          <div class="skills-content">
+              <section class="skill-category">
+                  <div class="category-title-wrap">
+                      <h3 class="category-title solid">ENGINEER</h3>
+                      <span class="category-title gradient" aria-hidden="true">ENGINEER</span>
                   </div>
-                  <div class="skill-item">
-                      <div class="skill-icon photoshop">
-                          <img src="/images/app-logo/logo-ps.svg" alt="Photoshop" />
-                      </div>
+                  <div class="skill-details">
+                      <p class="skill-intro">I design, build and integrate robotic systems — from custom electronics and embedded controllers to mechanical structures and functional prototypes.</p>
+                      <ul class="skill-list" role="list">
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Embedded Systems</h4>
+                                  </div>
+                                  <p>Developed microcontroller control systems for competition robots.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>STM32</li>
+                                  <li>ESP32</li>
+                                  <li>C/C++</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Robotics Systems Engineering</h4>
+                                  </div>
+                                  <p>Integrated mechanical, electronic and software subsystems into competition robots.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Robocon</li>
+                                  <li>Sumo</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>PCB Design</h4>
+                                  </div>
+                                  <p>Developed custom controller PCBs for robotic motor control.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>KiCad</li>
+                                  <li>EasyEDA</li>
+                                  <li>STM32</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Motor Control</h4>
+                                  </div>
+                                  <p>Configured and tested BLDC/DC motor control systems.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>VESC</li>
+                                  <li>ODrive</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Field-Oriented Control</h4>
+                                      <span class="skill-badge">EXPLORING</span>
+                                  </div>
+                                  <p>Testing open-source FOC hardware while learning FOC concepts.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>FOC</li>
+                                  <li>STM32F405</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Embedded Communication</h4>
+                                  </div>
+                                  <p>Integrated CAN, I2C, SPI and UART across robotic hardware.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>CAN</li>
+                                  <li>I2C</li>
+                                  <li>SPI</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Hardware Debugging</h4>
+                                  </div>
+                                  <p>Diagnosed controller faults and motor-induced sensor failures.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>SWD</li>
+                                  <li>ST-Link</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Mechanical CAD</h4>
+                                  </div>
+                                  <p>Designed functional components for robotic applications.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>SolidWorks</li>
+                                  <li>Fusion 360</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Rapid Prototyping</h4>
+                                  </div>
+                                  <p>Iterated robot parts through 3D printing and physical testing.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>FDM</li>
+                                  <li>PETG</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Engineering Leadership</h4>
+                                  </div>
+                                  <p>Led cross-functional engineering teams in competition robotics and technical development.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>MMU CYBERTRON</li>
+                                  <li>ROBOCON</li>
+                                  <li>R&amp;D</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Event Organization</h4>
+                                  </div>
+                                  <p>Coordinated technical workshops, recruitment activities, club showcases and member training.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Workshops</li>
+                                  <li>CSRW</li>
+                                  <li>Logistics</li>
+                              </ul>
+                          </li>
+                      </ul>
                   </div>
-                  <div class="skill-item">
-                      <div class="skill-icon illustrator">
-                          <img src="/images/app-logo/logo-ai.svg" alt="Illustrator" />
-                      </div>
+              </section>
+              <section class="skill-category">
+                  <div class="category-title-wrap">
+                      <h3 class="category-title solid">CODING</h3>
+                      <span class="category-title gradient" aria-hidden="true">CODING</span>
                   </div>
-                  <div class="skill-item">
-                      <div class="skill-icon blender">
-                            <img src="/images/app-logo/logo-blender.svg" alt="Blender" />
-                      </div>
+                  <div class="skill-details">
+                      <p class="skill-intro">I develop software that connects hardware, automation and digital systems, with a growing focus on autonomous robotics and AI-powered tools.</p>
+                      <ul class="skill-list" role="list">
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Embedded Programming</h4>
+                                  </div>
+                                  <p>Developed firmware for robotic control systems.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>C</li>
+                                  <li>C++</li>
+                                  <li>STM32</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Python</h4>
+                                  </div>
+                                  <p>Worked with engineering software and robotics simulation.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Python</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Web Development</h4>
+                                  </div>
+                                  <p>Built web systems for club operations and dashboards.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>JavaScript</li>
+                                  <li>Node</li>
+                                  <li>Supabase</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Version Control</h4>
+                                  </div>
+                                  <p>Managed collaborative development across robotics repos.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Git</li>
+                                  <li>GitHub</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Linux &amp; Self-Hosting</h4>
+                                  </div>
+                                  <p>Operated an Ubuntu server for development and club infra.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Ubuntu</li>
+                                  <li>Tailscale</li>
+                                  <li>Nextcloud</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Robotics Simulation</h4>
+                                  </div>
+                                  <p>Contributed to Robocon strategy simulator architecture.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Python</li>
+                                  <li>Simulation</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>AI-Assisted Development</h4>
+                                  </div>
+                                  <p>Directed coding agents through implementation workflows.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>T3</li>
+                                  <li>Codex</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Swift / macOS</h4>
+                                  </div>
+                                  <p>Built a menubar todo app (udo).</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Swift</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Dart</h4>
+                                  </div>
+                                  <p>HydroPilot app development.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Dart</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>ROS 2 &amp; Computer Vision</h4>
+                                      <span class="skill-badge">EXPLORING</span>
+                                  </div>
+                                  <p>Defining autonomy architecture for Robocon 2027.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>ROS 2</li>
+                                  <li>Orange Pi</li>
+                              </ul>
+                          </li>
+                      </ul>
                   </div>
-                  <div class="skill-item">
-                      <div class="skill-icon pr">
-                        <img src="/images/app-logo/logo-pr.svg" alt="Premier Pro" />
-                      </div>
+              </section>
+              <section class="skill-category">
+                  <div class="category-title-wrap">
+                      <h3 class="category-title solid">DESIGN</h3>
+                      <span class="category-title gradient" aria-hidden="true">DESIGN</span>
                   </div>
-                  <div class="skill-item">
-                      <div class="skill-icon fcpx">
-                          <img src="/images/app-logo/logo-fcpx.png" alt="FCPX" />
-                      </div>
+                  <div class="skill-details">
+                      <p class="skill-intro">I translate technical ideas into functional, thoughtfully designed products, balancing engineering constraints with usability and visual clarity.</p>
+                      <ul class="skill-list" role="list">
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Product Concept Design</h4>
+                                  </div>
+                                  <p>Developed AI companion robot concepts (BIT).</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Concept</li>
+                                  <li>HRI</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Industrial Design Direction</h4>
+                                  </div>
+                                  <p>Defined appearance and functional requirements for BIT.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Industrial Design</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Presentation &amp; Brochure</h4>
+                                  </div>
+                                  <p>Developed briefings and sponsorship materials.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Slides</li>
+                                  <li>Editorial</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Brand Direction</h4>
+                                  </div>
+                                  <p>Coordinated visual consistency across club materials.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Branding</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Visual Tools</h4>
+                                  </div>
+                                  <p>Design and media production for club and portfolio work.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>Figma</li>
+                                  <li>Photoshop</li>
+                                  <li>Illustrator</li>
+                                  <li>Blender</li>
+                                  <li>Premiere</li>
+                                  <li>FCPX</li>
+                              </ul>
+                          </li>
+                          <li class="skill-row">
+                              <div class="skill-description">
+                                  <div class="skill-heading">
+                                      <h4>Human-Robot Interaction</h4>
+                                      <span class="skill-badge">EXPLORING</span>
+                                  </div>
+                                  <p>Designing physical interactions for AI companion robots.</p>
+                              </div>
+                              <ul class="skill-tools" role="list">
+                                  <li>BIT</li>
+                                  <li>HRI</li>
+                              </ul>
+                          </li>
+                      </ul>
                   </div>
-              </div>
-          </div>
-
-          <div class="skill-category">
-              <div class="category-title-wrap">
-                  <div class="category-title solid">CODING</div>
-                  <div class="category-title gradient">CODING</div>
-              </div>
-              <div class="skills-icons">
-                  <div class="skill-item">
-                      <div class="skill-icon html">
-                          <img src="/images/app-logo/logo-html.svg" alt="HTML" />
-                      </div>
-                  </div>
-                  <div class="skill-item">
-                      <div class="skill-icon css">
-                          <img src="/images/app-logo/logo-css.svg" alt="CSS" />
-                      </div>
-                  </div>
-                  <div class="skill-item">
-                      <div class="skill-icon js">
-                        <img src="/images/app-logo/logo-js.svg" alt="Javascript" />
-                      </div>
-                  </div>
-                  <div class="skill-item">
-                      <div class="skill-icon nodejs">
-                          <img src="/images/app-logo/logo-nodejs.svg" alt="NodeJS" />
-                      </div>
-                  </div>
-                  <div class="skill-item">
-                    <div class="skill-icon swift">
-                        <img src="/images/app-logo/logo-swift.svg" alt="Swift" />
-                    </div>
-                  </div>
-                  <div class="skill-item">
-                      <div class="skill-icon expressjs">
-                          <img src="/images/app-logo/logo-expressjs.svg" alt="Express JS" />
-                      </div>
-                  </div>
-                  <div class="skill-item">
-                      <div class="skill-icon ts">
-                          <img src="/images/app-logo/logo-typescript.svg" alt="Typescript" />
-                      </div>
-                  </div>
-              </div>
-          </div>
-
-          <div class="skill-category">
-              <div class="category-title-wrap">
-                  <div class="category-title solid">ENGINEER</div>
-                  <div class="category-title gradient">ENGINEER</div>
-              </div>
-              <div class="skills-icons">
-                  <div class="skill-item">
-                      <div class="skill-icon sw">
-                        <img src="/images/app-logo/logo-solidworks.svg" alt="SolidWorks" />
-                      </div>
-                  </div>
-                  <div class="skill-item">
-                      <div class="skill-icon multisim">
-                          <img src="/images/app-logo/logo-multisim.png" alt="Multisim" />
-                      </div>
-                  </div>
-                  <div class="skill-item">
-                      <div class="skill-icon ltspice">
-                          <img src="/images/app-logo/logo-ltspice.svg" alt="LTspice" />
-                      </div>
-                  </div>
-                  <div class="skill-item">
-                      <div class="skill-icon arduino">
-                          <img src="/images/app-logo/logo-arduino.svg" alt="Arduino" />
-                      </div>
-                  </div>
-                  
-              </div>
+              </section>
           </div>
       </div>
   </section>
